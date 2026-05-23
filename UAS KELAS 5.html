@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemberitahuan Soal</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0f172a, #020617);
+      font-family: "Segoe UI Emoji", "Noto Color Emoji", Arial, sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .title {
+      font-size: 52px;
+      font-weight: bold;
+      margin-bottom: 40px;
+      color: #e2e8f0;
+      text-shadow: 0 0 20px #38bdf8;
+      letter-spacing: 2px;
+    }
+
+    .notif-btn {
+      padding: 18px 40px;
+      font-size: 24px;
+      border: 2px solid #38bdf8;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.8);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.7);
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .notif-btn:hover {
+      transform: scale(1.08);
+      background: #0ea5e9;
+    }
+
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      backdrop-filter: blur(5px);
+    }
+
+    .popup-content {
+      width: 500px;
+      border-radius: 28px;
+      padding: 35px;
+      text-align: center;
+      position: relative;
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.7);
+      animation: zoomIn 0.5s ease;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .teacher {
+      font-size: 120px;
+      animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from {
+        transform: translateY(0px);
+      }
+      to {
+        transform: translateY(-12px);
+      }
+    }
+
+    .message {
+      margin-top: 15px;
+      font-size: 42px;
+      font-weight: bold;
+      color: #f8fafc;
+      text-shadow: 0 0 15px #38bdf8;
+    }
+
+    .subtext {
+      margin-top: 20px;
+      font-size: 24px;
+      color: #facc15;
+      font-weight: bold;
+    }
+
+    .motivation {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .loader {
+      width: 100%;
+      height: 16px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 35px;
+    }
+
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #2563eb);
+      animation: loading 3.5s linear forwards;
+      border-radius: 20px;
+    }
+
+    @keyframes loading {
+      from {
+        width: 0%;
+      }
+      to {
+        width: 100%;
+      }
+    }
+
+    .loading-text {
+      margin-top: 12px;
+      font-size: 18px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="title">BUKA LEMBAR SOAL</div>
+
+    <a href="#" class="notif-btn" onclick="showPopup()">
+        📘  Buka Lembar Soal
+    </a>
+  </div>
+
+  <div class="popup" id="popup">
+    <div class="popup-content">
+
+      <div class="teacher">
+          👨‍🏫
+      </div>
+
+      <div class="message">
+        SEMANGAT MENGERJAKAN SOAL!
+      </div>
+
+      <div class="subtext">
+        Kamu Pasti Bisa!
+      </div>
+
+      <div class="motivation">
+        Kerjakan dengan fokus, percaya diri,
+        dan berikan hasil terbaikmu.
+      </div>
+
+      <div class="loader">
+        <div class="loader-bar"></div>
+      </div>
+
+      <div class="loading-text">
+        Memuat soal...
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // GANTI LINK DI BAWAH DENGAN LINK GOOGLE FORM ANDA
+    const googleFormLink = "https://timer.addonforge.com/timer/1FAIpQLScAOwBnVEFE2D-NIU2Yak7U6xj714fNoIvmG43yuxL2RLDtgg";
+
+    function showPopup() {
+      document.getElementById('popup').style.display = 'flex';
+
+      setTimeout(() => {
+        window.location.href = googleFormLink;
+      }, 3500);
+    }
+  </script>
+
+</body>
+</html>
